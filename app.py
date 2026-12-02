@@ -1,9 +1,7 @@
-
 import pickle
 import pandas as pd
 import matplotlib.pyplot as plt
 import streamlit as st
-
 
 @st.cache_resource
 def load_model():
@@ -28,6 +26,11 @@ columns = data["columns"]
 medians = data["medians"]
 
 df_train, df_test = load_data()
+
+df_train = df_train.drop_duplicates(
+    subset=df_train.columns.drop("selling_price"),
+    keep="first"
+)
 
 cat_columns = ["fuel", "seller_type", "transmission", "owner", "seats"]
 
@@ -199,7 +202,10 @@ if submitted:
     car = prepare_features(car)
     prediction = model.predict(car)[0]
 
-    st.success(f"Предсказанная стоимость: {prediction:,.0f}")
+    if prediction < 0:
+        st.warning("Для таких характеристик не удалось получить корректный прогноз.")
+    else:
+        st.success(f"Предсказанная стоимость: {prediction:,.0f} ₹")
 
 
 # 6. Коэффициенты Ridge
