@@ -205,7 +205,7 @@ if submitted:
     if prediction < 0:
         st.warning("Для таких характеристик не удалось получить корректный прогноз.")
     else:
-        st.success(f"Предсказанная стоимость: {prediction:,.0f} ₽")
+        st.success(f"Предсказанная стоимость: {prediction:,.0f} ₽".replace(",", " "))
 
 
 # 6. Коэффициенты Ridge
